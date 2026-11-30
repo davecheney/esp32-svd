@@ -6,6 +6,10 @@ TinyGo uses these files to generate its `device/esp` package. The files in `svd/
 
 These files are not intended to be modified. Instead, they are intended to be used as any SVD file, for example to generate access to registers for various languages.
 
+## ESP8266
+
+esp-pacs removed its ESP8266 package in commit 4fe526e8d. `svd/esp8266.svd` is a copy of the ESP8266 SVD from the previous esp-pacs commit, 9caffaa79, with its esp-pacs patches applied by svdtools. `make` does not change this file.
+
 ## Installation Requirements
 
 - **svdtools**: Install with `cargo install --locked svdtools --version 0.5.0`
