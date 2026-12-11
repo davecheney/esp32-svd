@@ -1,0 +1,29 @@
+name: Regenerate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: true
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false
+      - name: Install svdtools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL https://github.com/rust-embedded/svdtools/releases/download/v0.5.0/svdtools-x86_64-unknown-linux-gnu.gz | gunzip > "$RUNNER_TEMP/bin/svdtools"
+          chmod +x "$RUNNER_TEMP/bin/svdtools"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Regenerate the SVD files
+        run: make
+      - name: Check that the committed files match
+        run: |
+          git add --all
+          git diff --cached --exit-code
