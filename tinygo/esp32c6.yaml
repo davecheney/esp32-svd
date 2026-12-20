@@ -47,6 +47,10 @@ INTPRI:
       name: CPU_INT_PRI[%s]
     CPU_INTR_FROM_CPU%s:
       name: CPU_INTR_FROM_CPU[%s]
+LEDC:
+  _modify:
+    CH%s_GAMMA_CONF:
+      name: CH_GAMMA_CONF[%s]
 IO_MUX:
   _modify:
     GPIO%s:

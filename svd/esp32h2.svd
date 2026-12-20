@@ -21557,7 +21557,7 @@ The least significant eight bits represent the fractional part.</description>
         <register>
           <dim>6</dim>
           <dimIncrement>0x4</dimIncrement>
-          <name>CH%s_GAMMA_CONF</name>
+          <name>CH_GAMMA_CONF[%s]</name>
           <description>Ledc ch%s gamma config register.</description>
           <addressOffset>0x180</addressOffset>
           <size>0x20</size>
