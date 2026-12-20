@@ -64228,7 +64228,7 @@ Measurement unit: i2c_sclk \\</description>
         <register>
           <dim>8</dim>
           <dimIncrement>0x4</dimIncrement>
-          <name>CH%s_GAMMA_CONF</name>
+          <name>CH_GAMMA_CONF[%s]</name>
           <description>Ledc ch%s gamma config register.</description>
           <addressOffset>0x100</addressOffset>
           <size>0x20</size>
